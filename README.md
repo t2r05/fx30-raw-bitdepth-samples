@@ -19,18 +19,31 @@ are published there.
 These six files were shot **after** the unlock, on the same body, same lens, same scene.
 The three single shots are 7–10 s apart with unchanged framing.
 
+## Download
+
+All six ARW files are attached to the **[v0.1-experimental release](https://github.com/t2r05/fx30-raw-bitdepth-samples/releases/tag/v0.1-experimental)**
+(238 MB total). They are deliberately kept out of the git history so the repository itself
+stays a few hundred kilobytes.
+
+```bash
+gh release download v0.1-experimental -R t2r05/fx30-raw-bitdepth-samples
+```
+
+or just grab them from the release page with a browser.
+
 ## Files
 
 | File | Mode | Sequence | Size | TIFF `Compression` | bytes/px |
 |---|---|---|---|---|---|
-| `samples/fx30_601_lossy_single.ARW` | lossy | single | 29.3 MB | `32767` | 1.0000 |
-| `samples/fx30_601_lossy_burst10.ARW` | lossy | burst frame 11/21 | 29.1 MB | `32767` | 1.0000 |
-| `samples/fx30_601_lossless_single.ARW` | lossless | single | 35.0 MB | `7` | 1.0331 |
-| `samples/fx30_601_lossless_burst10.ARW` | lossless | burst frame 11/19 | 34.3 MB | `7` | 1.0247 |
-| `samples/fx30_601_uncompressed_single.ARW` | uncompressed | single | 55.3 MB | `1` | 2.0000 |
-| `samples/fx30_601_uncompressed_burst10.ARW` | uncompressed | burst frame 11/19 | 55.2 MB | `1` | 2.0000 |
+| `fx30_601_lossy_single.ARW` | lossy | single | 29.3 MB | `32767` | 1.0000 |
+| `fx30_601_lossy_burst10.ARW` | lossy | burst frame 11/21 | 29.1 MB | `32767` | 1.0000 |
+| `fx30_601_lossless_single.ARW` | lossless | single | 35.0 MB | `7` | 1.0331 |
+| `fx30_601_lossless_burst10.ARW` | lossless | burst frame 11/19 | 34.3 MB | `7` | 1.0247 |
+| `fx30_601_uncompressed_single.ARW` | uncompressed | single | 55.3 MB | `1` | 2.0000 |
+| `fx30_601_uncompressed_burst10.ARW` | uncompressed | burst frame 11/19 | 55.2 MB | `1` | 2.0000 |
 
-SHA-256 and full tag dump: [`MANIFEST.csv`](MANIFEST.csv).
+SHA-256 and full tag dump: [`MANIFEST.csv`](MANIFEST.csv) — applies to the files as
+downloaded from the release.
 
 Rename note: files were renamed for clarity; `source_file` in `MANIFEST.csv` keeps the
 original card filename, so nothing is lost.
@@ -56,7 +69,7 @@ dcraw/LibRaw (`sony_arw2_load_raw`) and RawSpeed (`SonyArw2Decompressor`).
 Standard library only, no raw decoding, no `rawpy`:
 
 ```bash
-python verify/arw_bitdepth.py samples/fx30_601_lossy_single.ARW --sample 8
+python verify/arw_bitdepth.py fx30_601_lossy_single.ARW --sample 8
 ```
 
 ```
@@ -72,10 +85,10 @@ VERDICT     : 11-bit code space (2048 codes), expanded to 14-bit by the tone cur
 For the other two:
 
 ```bash
-python verify/arw_bitdepth.py samples/fx30_601_lossless_single.ARW
+python verify/arw_bitdepth.py fx30_601_lossless_single.ARW
 # SOF3 tiles: 117   precision: {14: 117}   VERDICT: 14 bits per sample
 
-python verify/arw_bitdepth.py samples/fx30_601_uncompressed_single.ARW
+python verify/arw_bitdepth.py fx30_601_uncompressed_single.ARW
 # odd fraction: 0.5000   mod4: [1001702, 991601, 998298, 1008399]   gcd: 1
 ```
 
@@ -83,7 +96,7 @@ Quick metadata check with ExifTool:
 
 ```bash
 exiftool -RAWFileType -CompressedBitsPerPixel -SonyToneCurve -BitsPerSample \
-         -Compression -StripByteCounts samples/*.ARW
+         -Compression -StripByteCounts *.ARW
 ```
 
 `CompressedBitsPerPixel` reads 8 / 10 / 16 and `SonyToneCurve` is non-zero **only** for the

@@ -1,0 +1,7 @@
+file,mode,source_file,sequence,size_bytes,sha256,sony_raw_file_type,compression,strip_bytes,bytes_per_pixel,raw_width,raw_height,exif_bits_per_sample
+fx30_601_lossy_single.ARW,lossy,01_single_lossy.ARW,single (1/1),29315072,a2f21549d834c38dc05ab4dd8a1b1e42a9987c7542c42943892a057aed1b7cf7,2,32767,26141696,1.0,6272,4168,12
+fx30_601_lossy_burst10.ARW,lossy,burst_lossy/010_TR01340.ARW,burst frame 11/21,29065216,d2a9818ca49392bc67093b028ae8bb45d48ac4f2a096e5253529f29979337ee5,2,32767,26141696,1.0,6272,4168,12
+fx30_601_lossless_single.ARW,lossless,02_single_lossless.ARW,single (1/1),35016704,73dd208e9ff0c0b903e46d1bd3e34a8d2d288999c189a3fee223d9ec3ac63fbf,4,7,31684624,1.0331,6656,4608,12
+fx30_601_lossless_burst10.ARW,lossless,burst_lossless/010_TR01361.ARW,burst frame 11/19,34349056,5331bdd4e950e9873cda43f24014757f018fc8efc098e6a9dd4b82399c3bcb77,4,7,31429376,1.0247,6656,4608,12
+fx30_601_uncompressed_single.ARW,uncompressed,03_single_uncompressed.ARW,single (1/1),55304192,c6a7380a2ac7203fc30ea65248f2d4c8cfb7460f39f1c41833af07bb3664613c,0,1,52283392,2.0,6272,4168,12
+fx30_601_uncompressed_burst10.ARW,uncompressed,burst_uncompressed/010_TR01380.ARW,burst frame 11/19,55234560,06327f8933c6eb7c4fe95c245c6e07c786acd98d16009db0ef1e9922797aff30,0,1,52283392,2.0,6272,4168,12
