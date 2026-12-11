@@ -31,6 +31,11 @@ gh release download v0.1-experimental -R t2r05/fx30-raw-bitdepth-samples
 
 or just grab them from the release page with a browser.
 
+**Second data set:** [v0.2-screen-pwm](#screen-pwm-data-set) adds three ISO-matched
+frames shot through a phone screen at full brightness. They measure the delivered
+quantization grid directly (12-bit vs 14-bit) and are documented in
+[`SCREEN_PWM.md`](SCREEN_PWM.md).
+
 ## Files
 
 | File | Mode | Sequence | Size | TIFF `Compression` | bytes/px |
@@ -122,6 +127,30 @@ different scenes.
 - "11-bit" refers to the code space of the lossy format, not to delivered gradation: the
   code is expanded through a tone curve to a 14-bit output range, so shadow steps and
   highlight steps differ (measured: step 2 below ~2000, 4 above, 8 above ~4000).
+
+## Screen-PWM data set
+
+A second, independent measurement: three frames of a phone screen at full brightness
+(the PWM stripes form a step wedge), one per RAW mode, ISO-matched for lossy vs lossless.
+See [`SCREEN_PWM.md`](SCREEN_PWM.md) for the full method and expected numbers.
+
+| File | Mode | Size |
+|---|---|---|
+| `fx30_601_pwm_lossy.ARW` | lossy (Compressed RAW) | 31.4 MB |
+| `fx30_601_pwm_lossless.ARW` | lossless | 40.3 MB |
+| `fx30_601_pwm_uncompressed.ARW` | uncompressed | 57.3 MB |
+
+Attached to the **v0.2-screen-pwm release**; SHA-256 in `MANIFEST_PWM.csv`.
+
+```bash
+gh release download v0.2-screen-pwm -R t2r05/fx30-raw-bitdepth-samples
+python verify/screen_pwm_bitdepth.py fx30_601_pwm_*.ARW
+```
+
+Result in band 2200–4000: the lossy file has GCD **4** and 100% of values divisible by 4
+(12-bit grid); lossless and uncompressed have GCD **1** (14-bit grid), a factor-of-four
+difference in resolvable steps. This is the **delivered** bit depth of the file, which
+agrees with Sony support article 00229990 for a same-sensor body.
 
 ## Contributions welcome
 

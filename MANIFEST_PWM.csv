@@ -1,0 +1,4 @@
+file,mode,source_file,sequence,size_bytes,sha256,sony_raw_file_type,compression,strip_bytes,bytes_per_pixel,raw_width,raw_height,exif_bits_per_sample
+fx30_601_pwm_lossy.ARW,lossy,TR_01415.ARW,1/8000 ISO3200,31367168,289a6cf814fe7cdc6d5ec71fb6f04f6e6ded5ddab54d73ab7e83585a6a561141,2,32767,26141696,1.0,6272,4168,12
+fx30_601_pwm_lossless.ARW,lossless,TR_01414.ARW,1/8000 ISO3200,40251392,39d468464df39e0da1d689a7ec79f7173e84545ebd14468aec18edb38de0613a,4,7,34898176,1.1378,6656,4608,12
+fx30_601_pwm_uncompressed.ARW,uncompressed,TR_01416.ARW,1/8000 ISO4000,57348096,d6789ba757d6fb95d968f377a499775a13a32377df52fd1f7e50b81f92a3145c,0,1,52283392,2.0,6272,4168,12
