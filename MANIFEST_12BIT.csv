@@ -1,0 +1,2 @@
+file,source_file,derivation,size_bytes,sha256,notes
+fx30_601_pwm_lossless_12bit.ARW,TR_01509.ARW,"lossless ARW repacked from 14-bit to 12-bit: v=(v14+2)>>2, SOF3 precision=12, WhiteLevel=4095, BlackLevel=128",35549440,914a38e9e1e2a43a1986faa237cb5ea0814ef89b03ffb4136d50b0831f0a1b4a,"PC offline prototype only; NOT in-camera 12-bit capture; source TR_01509.ARW size=39845888 sha256=e4616ebaeac7b46cec0c271262c83a2be65c69f526a2df6fcf789a3c37b32737"

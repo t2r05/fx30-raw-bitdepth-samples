@@ -152,6 +152,52 @@ Result in band 2200–4000: the lossy file has GCD **4** and 100% of values divi
 difference in resolvable steps. This is the **delivered** bit depth of the file, which
 agrees with Sony support article 00229990 for a same-sensor body.
 
+## 12-bit lossless prototype (offline conversion, NOT in-camera)
+
+The camera reads out **14-bit** in all three RAW modes; we did **not** find an in-camera
+12-bit lossless mode. As a software-only stopgap, [`verify/arw_lossless.py`](verify/arw_lossless.py)
+decodes the 117-tile Sony lossless bitstream and re-encodes it at 12-bit precision
+(`v12 = (v14 + 2) >> 2`, SOF3 precision=12, WhiteLevel=4095, BlackLevel=128).
+Identity 14-bit re-encoding is byte-exact against the Sony strip; the 12-bit variant
+shrinks a lossless file by ~10.8% (39.85 MB → 35.55 MB) and still decodes in LibRaw/rawpy.
+
+Release **[v0.3-12bit-lossless-prototype](https://github.com/t2r05/fx30-raw-bitdepth-samples/releases/tag/v0.3-12bit-lossless-prototype)**
+carries one derived file, `fx30_601_pwm_lossless_12bit.ARW` (from a screen-PWM lossless frame,
+`TR_01509`), plus SHA-256 in `MANIFEST_12BIT.csv`. It is a **PC repack of already-captured
+14-bit data**, not evidence of in-camera 12-bit capture. Requirements: Python 3 + numpy.
+
+```bash
+python verify/verify_12bit_capture.py fx30_601_pwm_lossless_12bit.ARW
+# -> comp=7  SOF3prec=12  white=4095  black=128  真 12bit 无损文件（软件重打包）
+python verify/arw_lossless.py convert in.ARW out12.ARW --bits 12 --mode quant
+```
+
+Caveats: 2 LSBs are quantised away; LibRaw uses its built-in Sony black level (512) rather
+than tag 0x7310 (128), while the raw values themselves are the 12-bit ones. A 16-bit
+"container" variant (`--bits 16 --mode shift`, `v << 2`) was also tested: it is +19.5%
+larger with the same number of distinct values and **no information gain** — not published.
+
+### What did NOT work for in-camera 12-bit (please don't repeat)
+
+- **Single-byte CP shadow poke** (`reg35`: 3 → 2 in the CP shadow table) while shooting
+  lossless: output remained 14-bit (`comp=7`, SOF3 precision=14, no factor-of-4 grid;
+  `TR_01538/39`). The shadow is rewritten by the camera when leaving service mode.
+- **Matrix column edit** (row 12 / `reg35` column 7 2 → 3, persisted): compressed output
+  unchanged, no effect on RAW bit depth.
+- **Full firmware tree scan** (4,274 files, 693 MB, all extensions): zero hits for SOF3,
+  DHT symbols/counts, code-length tables or code words (only random data coincidences).
+  The lossless encoder is not a plaintext constant table in any shipped module.
+- **Static appFw string xrefs**: `STILL_RAW_TYPE_*` strings exist, but no direct
+  ADRP+ADD/pointer/reloc references were found.
+- **Dynamic appFw GOT-hook probe**: appFw is lazy-bound (`DT_FLAGS_1=0x8` is
+  `DF_1_NODELETE`, not `NOW`), and after the first `dlopen(self, RTLD_NODELETE)` probe the
+  Jiritsu payload-execution channel stopped reloading new helpers. All injected files were
+  removed and the camera was power-cycled; RAM-only patches never touched firmware
+  partitions. The encoder write site remains unlocated.
+- **16-bit readout**: IMX571 has 11/12/14/16-bit ADC modes, but FX30 6.01 firmware is
+  configured for 14-bit only (WhiteLevel 16380). No 16-bit sensor mode writer was found;
+  a 16-bit container alone does not add information.
+
 ## Contributions welcome
 
 Especially wanted:
@@ -186,3 +232,6 @@ Sample files: CC BY 4.0. Scripts: MIT.
 - **坑**：三档的 `BitsPerSample` 全都写 `12`，不可用；单帧直方图 `Values` 计数会给出 1310 / 4625 / 4093，按字面读会把 14 位误判成 12 位。
 - **验证**：`python verify/arw_bitdepth.py <file> --sample 8`，纯标准库，不依赖 rawpy。
 - **欢迎共享数据**：尤其想要 FX30 **6.00** 的同类样本、以及 a6700 / a7S III / FX3 等"连拍掉 12 bit"机型的单张+连拍对照。
+- **12bit 机内结论（未实现）**：传感器真实读出是 14 bit；reg35 单字节影子 poke 阴性、矩阵列改无效、全固件树明文扫描 0 命中、动态 GOT 探针未定位编码器且 Jiritsu 重载通道失效（残留已清理、相机已断电恢复）。不要再把这四条当可重复路线。
+- **可用部分（PC 离线原型）**：`verify/arw_lossless.py` 可对无损 ARW 做 12bit 重编码（SOF3 prec=12、WhiteLevel=4095、BlackLevel=128、体积 -10.8%、LibRaw 可解），样本见 Release **v0.3-12bit-lossless-prototype**；这是对已拍 14bit 数据的软件重打包，不是机内 12bit 实拍。
+- **16bit 容器无收益**：只是 `v<<2` 且体积 +19.5%，信息量仍 14bit，未发布。
